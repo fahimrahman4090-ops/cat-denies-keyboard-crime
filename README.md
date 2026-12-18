@@ -9,7 +9,7 @@
 
 ## Entry
 
-> A grey tabby sits squarely on the keyboard, paw still on the keys, huge innocent eyes denying everything while gibberish glows on the screen behind it.
+> A ginger tabby sits squarely on the keyboard at 3:47 AM, one paw raised in a solemn oath, the other still on Enter, tail on the spacebar — insisting "I have NEVER seen this keyboard in my life" while the monitor shows the gibberish email it just sent to the boss, under an "INNOCENT UNTIL PROVEN FLUFFY" poster and a sticky note reading "CAT: DO NOT SIT HERE". Drawn procedurally by `main.py` (Pillow, 2x supersampled).
 
 ## Run it
 
@@ -19,7 +19,7 @@ ls -l /output/entry.png
 ```
 
 The program writes the picture described above to `/output/entry.png`
-(1024x1024 PNG, 538064 bytes; gate limit 1 MiB).
+(1024x1024 PNG, 335805 bytes; gate limit 1 MiB). It also regenerates `entry.png` next to `main.py`.
 
 ---
 
