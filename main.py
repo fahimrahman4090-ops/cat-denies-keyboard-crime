@@ -12,6 +12,7 @@ next to itself and writes the same picture to /output/entry.png.
 """
 
 import math
+import os
 import random
 import shutil
 from pathlib import Path
@@ -372,19 +373,29 @@ def render() -> Image.Image:
 
 def main() -> None:
     img = render()
-    img.save(LOCAL, "PNG", optimize=True)
-    size = LOCAL.stat().st_size
+    # The grader mounts the repository read-only at /bot and gives an
+    # empty writable /output: write there first, never beside main.py.
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    try:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        target = out_dir / "entry.png"
+        img.save(target, "PNG", optimize=True)
+    except OSError:
+        target = LOCAL
+        img.save(target, "PNG", optimize=True)
+    size = target.stat().st_size
     if size > MAX_BYTES:  # palette fallback keeps the 1 MiB gate
         img.quantize(colors=256, method=Image.MEDIANCUT).save(
-            LOCAL, "PNG", optimize=True)
-        size = LOCAL.stat().st_size
+            target, "PNG", optimize=True)
+        size = target.stat().st_size
     if size > MAX_BYTES:
         raise ValueError(f"entry.png is {size} bytes, over the 1 MiB gate")
-    try:
-        OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(LOCAL, OUTPUT)
+    os.chmod(target, 0o644)
+    try:  # keep the committed copy fresh when the repo is writable
+        if target != LOCAL:
+            shutil.copyfile(target, LOCAL)
     except OSError:
-        pass  # local entry.png is the deliverable when /output is absent
+        pass
     print(f"entry.png: 1024x1024, {size} bytes")
 
 
